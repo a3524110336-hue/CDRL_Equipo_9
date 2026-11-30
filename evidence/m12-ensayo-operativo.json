@@ -1,0 +1,66 @@
+{
+  "assignmentId": "m12-ensayo-operativo",
+  "responsable": "Marco Antonio Osorio Hernandez",
+  "actividad": "Ensayo operativo de la API de lecturas",
+  "estado": "Pasó carga, falla provocada y recuperación.",
+  "commitSha": "2ebd842c9513edaa62b13ae07b6aa0555ee2d8bd",
+  "ramaEnsayada": "main",
+  "fechaLocal": "2026-11-29",
+  "zonaHoraria": "America/Mexico_City",
+  "inicioLocal": "17:27:30",
+  "finLocal": "17:27:52",
+  "entorno": "Docker Compose local sobre una copia limpia del commit indicado. API del repositorio, PostgreSQL 16.15 y DynamoDB Local. Se ejercitó la ruta API–PostgreSQL con datos sintéticos y volúmenes exclusivos.",
+  "results": {
+    "carga": {
+      "objetivo": "Confirmar las 120 escrituras y obtener una lectura en cada una de las 40 consultas mientras se ejecutan hasta 8 solicitudes simultáneas.",
+      "metodo": "Un lote intercalado de tres POST /lecturas de CPU para edge-01 y un GET /lecturas para sensor-01, repetido 40 veces.",
+      "solicitudes": 160,
+      "concurrencia": 8,
+      "http201": 120,
+      "http200": 40,
+      "errores": 0,
+      "duracion_s": 4.570102,
+      "solicitudes_s": 35.01,
+      "p50_ms": 105.735,
+      "p95_ms": 222.669,
+      "max_ms": 291.796,
+      "medicion": "Latencia del cliente hasta leer el cuerpo HTTP. Percentiles por rango más próximo. Tasa sobre el tiempo de pared del lote completo."
+    },
+    "falla": {
+      "accion": "Detención controlada del contenedor de PostgreSQL con docker stop -t 15. Docker confirmó estado exited antes de las sondas.",
+      "resultado": "GET y POST devolvieron HTTP 503 con detail.codigo=base_no_disponible. La API siguió atendiendo HTTP.",
+      "latenciaAprox_s": {
+        "GET": 8.008,
+        "POST": 8.008
+      }
+    },
+    "recuperacion": {
+      "accion": "Arranque del mismo contenedor con su volumen. El proceso de la API conservó su hora de inicio.",
+      "desdeOrdenDeArranqueHastaGET200_s": 0.315,
+      "lecturasConfirmadasAntes": 120,
+      "lecturasIdenticasDespues": 120,
+      "lecturasPerdidas": 0,
+      "hashContenidoAntesYDespues": "e876f75e879f0ae4aee237983ce4937ca25e964df883f21a0c94be88c824c9f1",
+      "reintento": "Se reenvió exactamente la escritura rechazada durante la caída. Se obtuvo HTTP 201. Un segundo reenvío obtuvo HTTP 409 lectura_duplicada.",
+      "conteoFinalAPI": 121,
+      "comprobacionSQL": {
+        "consulta": "SELECT count(*) AS filas, count(DISTINCT l.id) AS ids, count(DISTINCT l.medido_en) AS instantes FROM lecturas l JOIN equipos e ON e.id=l.equipo_id WHERE e.codigo='edge-01' AND l.metrica='cpu' AND l.medido_en BETWEEN '2026-11-29T23:22:30.8385080+00:00'::timestamptz AND '2026-11-29T23:22:30.9585080+00:00'::timestamptz",
+        "filas": 121,
+        "idsDistintos": 121,
+        "instantesDistintos": 121
+      }
+    }
+  },
+  "archivos": {
+    "registro": "artifacts/m12/registro.jsonl",
+    "sha256RegistroUTF8conLF": "5c78a2123c6d85986cd14865d7565a72404bad18a186d3cf7d28c1cf290e01aa",
+    "reproductor": "artifacts/m12/ensayo.py"
+  },
+  "reproduccion": [
+    "Usar Docker Compose con soporte de !override y !reset, Git Bash o Bash, y Python 3.11 o posterior para ejecutar el cliente. Extraer el commit indicado en una carpeta limpia. Asignar un nombre exclusivo cdrl-m12-* a COMPOSE_PROJECT_NAME.",
+    "En docker-compose.override.yml de esa copia, quitar con 'ports: !reset []' los puertos publicados de postgres y dynamodb. En app, usar 'ports: !override [\"127.0.0.1::8001\"]'. El cliente descubre el puerto asignado por Docker.",
+    "Preparar las variables locales de docs/SECRETS.md con claves temporales independientes. Ejecutar, en orden, docker compose up -d --wait postgres, bash scripts/apply_migrations.sh, bash scripts/rotate_db_passwords.sh reader writer y docker compose up -d --build app. Comprobar un GET /lecturas con equipo=sensor-01, metrica=cpu y limite=1.",
+    "Desde la carpeta con la evidencia, ejecutar python artifacts/m12/ensayo.py <proyecto-cdrl-m12> <SHA-de-las-fuentes-desplegadas> <ruta-nueva.jsonl>. El cliente detiene y arranca exclusivamente el PostgreSQL del proyecto seleccionado. Cada ejecución usa una ventana temporal nueva y requiere un archivo de salida nuevo."
+  ],
+  "alcance": "Una corrida local, con ocho clientes y una parada controlada de PostgreSQL. La latencia y el tiempo de recuperación describen esta corrida. El ensayo cubre el encargo individual de carga, falla y recuperación."
+}
