@@ -1,0 +1,663 @@
+Escaneando secretos en el historial con gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m3:03AM[0m [32mINF[0m [1m64 commits scanned.[0m
+[90m3:03AM[0m [32mINF[0m [1mscanned ~821551 bytes (821.55 KB) in 400ms[0m
+[90m3:03AM[0m [32mINF[0m [1mno leaks found[0m
+Levantando Postgres y DynamoDB...
+ Volume cdrl-verify-355d05e83a51c9cf_dynamodb_data Creating 
+ Network cdrl-verify-355d05e83a51c9cf_default Creating 
+ Volume cdrl-verify-355d05e83a51c9cf_dynamodb_data Creating 
+ Volume cdrl-verify-355d05e83a51c9cf_postgres_data Creating 
+ Volume cdrl-verify-355d05e83a51c9cf_postgres_data Creating 
+ Network cdrl-verify-355d05e83a51c9cf_default Creating 
+ Volume cdrl-verify-355d05e83a51c9cf_dynamodb_data Created 
+ Volume cdrl-verify-355d05e83a51c9cf_dynamodb_data Created 
+ Volume cdrl-verify-355d05e83a51c9cf_postgres_data Created 
+ Volume cdrl-verify-355d05e83a51c9cf_postgres_data Created 
+ Network cdrl-verify-355d05e83a51c9cf_default Created 
+ Network cdrl-verify-355d05e83a51c9cf_default Created 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Creating 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Creating 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Created 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-1 Creating 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Created 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-1 Created 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Starting 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Starting 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Started 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Waiting 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Started 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Exited 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-1 Starting 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-1 Started 
+Esperando a que Postgres esté listo...
+Aplicando migraciones...
+  -> db/migrations/0001_equipos.sql
+BEGIN
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+COMMIT
+  -> db/migrations/0002_lecturas.sql
+BEGIN
+CREATE TABLE
+CREATE INDEX
+INSERT 0 1
+COMMIT
+  -> db/migrations/0003_umbrales.sql
+BEGIN
+CREATE TABLE
+INSERT 0 1
+COMMIT
+  -> db/migrations/0004_alertas.sql
+BEGIN
+CREATE TABLE
+CREATE INDEX
+CREATE FUNCTION
+INSERT 0 1
+COMMIT
+  -> db/migrations/0005_roles_privilegios.sql
+BEGIN
+RESET
+DO
+DO
+REVOKE
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER FUNCTION
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+DO
+GRANT
+GRANT
+GRANT ROLE
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+INSERT 0 1
+COMMIT
+  -> db/migrations/0006_vista_operador.sql
+BEGIN
+CREATE VIEW
+CREATE VIEW
+ALTER VIEW
+ALTER VIEW
+REVOKE
+GRANT
+INSERT 0 1
+COMMIT
+Aplicando seed...
+  -> db/seed/0001_datos_sinteticos.sql
+SET
+BEGIN
+INSERT 0 5
+INSERT 0 300
+COMMIT
+  -> db/seed/0002_umbrales.sql
+SET
+INSERT 0 4
+Aplicando DML...
+  -> db/dml/0001_reconciliar_alertas.sql
+SET
+BEGIN
+DELETE 0
+INSERT 0 77
+UPDATE 0
+COMMIT
+Reaplicando migraciones (prueba de idempotencia)...
+  -> db/migrations/0001_equipos.sql
+SET
+BEGIN
+CREATE TABLE
+psql:<stdin>:20: NOTICE:  relation "schema_migrations" already exists, skipping
+psql:<stdin>:36: NOTICE:  relation "equipos" already exists, skipping
+CREATE TABLE
+INSERT 0 0
+COMMIT
+  -> db/migrations/0002_lecturas.sql
+SET
+BEGIN
+CREATE TABLE
+psql:<stdin>:51: NOTICE:  relation "lecturas" already exists, skipping
+psql:<stdin>:55: NOTICE:  relation "lecturas_equipo_medido_idx" already exists, skipping
+CREATE INDEX
+INSERT 0 0
+COMMIT
+  -> db/migrations/0003_umbrales.sql
+SET
+BEGIN
+psql:<stdin>:41: NOTICE:  relation "umbrales" already exists, skipping
+CREATE TABLE
+INSERT 0 0
+COMMIT
+  -> db/migrations/0004_alertas.sql
+SET
+BEGIN
+psql:<stdin>:56: NOTICE:  relation "alertas" already exists, skipping
+CREATE TABLE
+CREATE INDEX
+psql:<stdin>:59: NOTICE:  relation "alertas_estado_detectada_idx" already exists, skipping
+CREATE FUNCTION
+INSERT 0 0
+COMMIT
+  -> db/migrations/0005_roles_privilegios.sql
+SET
+BEGIN
+RESET
+DO
+DO
+REVOKE
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER FUNCTION
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+DO
+GRANT
+GRANT
+GRANT ROLE
+psql:<stdin>:123: NOTICE:  role "cdrl_ops" has already been granted membership in role "pg_monitor" by role "cdrl_dev"
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+INSERT 0 0
+COMMIT
+  -> db/migrations/0006_vista_operador.sql
+SET
+BEGIN
+CREATE VIEW
+CREATE VIEW
+ALTER VIEW
+ALTER VIEW
+REVOKE
+GRANT
+INSERT 0 0
+COMMIT
+Reaplicando seed (prueba de idempotencia)...
+  -> db/seed/0001_datos_sinteticos.sql
+SET
+BEGIN
+INSERT 0 0
+INSERT 0 0
+COMMIT
+  -> db/seed/0002_umbrales.sql
+SET
+INSERT 0 0
+Reaplicando DML (prueba de convergencia)...
+  -> db/dml/0001_reconciliar_alertas.sql
+SET
+BEGIN
+DELETE 0
+INSERT 0 0
+UPDATE 0
+COMMIT
+Migraciones, seed y DML aplicados dos veces: idempotencia verificada.
+Contraseña actualizada para: cdrl_migrator cdrl_writer cdrl_reader cdrl_ops
+Verificando que las restricciones rechacen datos invalidos...
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> umbrales: metrica fuera del dominio
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> umbrales: minimo > maximo
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> umbrales: minimo NaN
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> umbrales: maximo Infinity
+psql:<stdin>:86: NOTICE:  rechazado (23502) -> umbrales: minimo nulo
+psql:<stdin>:86: NOTICE:  rechazado (23505) -> umbrales: metrica duplicada
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> alertas: tipo fuera del dominio
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> alertas: severidad fuera del dominio
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> alertas: estado fuera del dominio
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> alertas: cerrada sin cerrada_en
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> alertas: abierta con cerrada_en
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> alertas: cierre anterior a la deteccion
+psql:<stdin>:86: NOTICE:  rechazado (23514) -> alertas: valor observado NaN
+psql:<stdin>:86: NOTICE:  rechazado (23503) -> alertas: lectura inexistente
+psql:<stdin>:86: NOTICE:  rechazado (23505) -> alertas: par (lectura, umbral) duplicado
+psql:<stdin>:86: NOTICE:  M02: las 15 restricciones rechazaron sus datos invalidos.
+DO
+Levantando la API...
+ Image cdrl-verify-355d05e83a51c9cf-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 548B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 524B done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 2.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 101.38kB 0.0s done
+#6 DONE 0.1s
+
+#7 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#7 DONE 0.3s
+
+#7 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0B / 12.12MB 0.3s
+#7 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 1.05MB / 12.12MB 0.8s
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 2.10MB / 12.12MB 0.9s
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 4.19MB / 12.12MB 1.1s
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 5.24MB / 12.12MB 1.2s
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 6.29MB / 12.12MB 1.3s
+#7 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 1.3s done
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 7.34MB / 12.12MB 1.5s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 3.15MB / 29.84MB 1.3s
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 9.44MB / 12.12MB 1.6s
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 10.49MB / 12.12MB 1.8s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 6.29MB / 29.84MB 1.6s
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 11.53MB / 12.12MB 2.1s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 9.44MB / 29.84MB 1.9s
+#7 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 2.2s done
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 12.58MB / 29.84MB 2.3s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 15.73MB / 29.84MB 2.4s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 17.83MB / 29.84MB 2.5s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 20.97MB / 29.84MB 2.8s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 24.12MB / 29.84MB 3.0s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 26.21MB / 29.84MB 3.2s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 28.31MB / 29.84MB 3.3s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 3.4s done
+#7 DONE 3.7s
+
+#7 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#7 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 2.6s done
+#7 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+#7 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.4s done
+#7 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#7 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 1.5s done
+#7 DONE 8.2s
+
+#7 [1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 0.0s done
+#7 DONE 8.3s
+
+#8 [2/9] WORKDIR /app
+#8 DONE 0.6s
+
+#9 [3/9] COPY requirements.txt .
+#9 DONE 0.1s
+
+#10 [4/9] RUN pip install --no-cache-dir -r requirements.txt
+#10 5.211 Collecting fastapi==0.141.1 (from -r requirements.txt (line 1))
+#10 5.549   Downloading fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+#10 6.050 Collecting pydantic==2.13.5 (from -r requirements.txt (line 2))
+#10 6.141   Downloading pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+#10 6.382 Collecting psycopg==3.3.5 (from psycopg[binary]==3.3.5->-r requirements.txt (line 3))
+#10 6.475   Downloading psycopg-3.3.5-py3-none-any.whl.metadata (4.3 kB)
+#10 6.603 Collecting python-dotenv==1.2.3 (from -r requirements.txt (line 4))
+#10 6.699   Downloading python_dotenv-1.2.3-py3-none-any.whl.metadata (29 kB)
+#10 6.990 Collecting uvicorn==0.52.4 (from -r requirements.txt (line 5))
+#10 7.081   Downloading uvicorn-0.52.4-py3-none-any.whl.metadata (6.6 kB)
+#10 8.087 Collecting boto3==1.43.103 (from -r requirements.txt (line 6))
+#10 8.189   Downloading boto3-1.43.103-py3-none-any.whl.metadata (6.6 kB)
+#10 8.365 Collecting pytest<9,>=8 (from -r requirements.txt (line 7))
+#10 8.459   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+#10 8.702 Collecting requests<3,>=2 (from -r requirements.txt (line 8))
+#10 8.796   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#10 9.067 Collecting starlette>=0.46.0 (from fastapi==0.141.1->-r requirements.txt (line 1))
+#10 9.160   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#10 9.311 Collecting typing-extensions>=4.8.0 (from fastapi==0.141.1->-r requirements.txt (line 1))
+#10 9.402   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#10 9.509 Collecting typing-inspection>=0.4.2 (from fastapi==0.141.1->-r requirements.txt (line 1))
+#10 9.607   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#10 9.899 Collecting annotated-doc>=0.0.2 (from fastapi==0.141.1->-r requirements.txt (line 1))
+#10 9.993   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#10 10.10 Collecting annotated-types>=0.6.0 (from pydantic==2.13.5->-r requirements.txt (line 2))
+#10 10.19   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#10 22.72 Collecting pydantic-core==2.46.5 (from pydantic==2.13.5->-r requirements.txt (line 2))
+#10 22.81   Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+#10 23.21 Collecting click>=7.0 (from uvicorn==0.52.4->-r requirements.txt (line 5))
+#10 23.30   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 23.43 Collecting h11>=0.8 (from uvicorn==0.52.4->-r requirements.txt (line 5))
+#10 23.53   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#10 31.25 Collecting botocore<1.44.0,>=1.43.103 (from boto3==1.43.103->-r requirements.txt (line 6))
+#10 31.34   Downloading botocore-1.43.127-py3-none-any.whl.metadata (5.6 kB)
+#10 31.48 Collecting jmespath<2.0.0,>=0.7.1 (from boto3==1.43.103->-r requirements.txt (line 6))
+#10 31.58   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+#10 32.00 Collecting s3transfer<0.20.0,>=0.19.0 (from boto3==1.43.103->-r requirements.txt (line 6))
+#10 32.10   Downloading s3transfer-0.19.3-py3-none-any.whl.metadata (1.7 kB)
+#10 37.32 Collecting psycopg-binary==3.3.5 (from psycopg[binary]==3.3.5->-r requirements.txt (line 3))
+#10 37.46   Downloading psycopg_binary-3.3.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#10 37.59 Collecting iniconfig>=1 (from pytest<9,>=8->-r requirements.txt (line 7))
+#10 37.68   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#10 38.00 Collecting packaging>=20 (from pytest<9,>=8->-r requirements.txt (line 7))
+#10 38.09   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#10 38.28 Collecting pluggy<2,>=1.5 (from pytest<9,>=8->-r requirements.txt (line 7))
+#10 38.38   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#10 38.77 Collecting pygments>=2.7.2 (from pytest<9,>=8->-r requirements.txt (line 7))
+#10 38.86   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#10 42.66 Collecting charset_normalizer<4,>=2 (from requests<3,>=2->-r requirements.txt (line 8))
+#10 42.76   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#10 43.17 Collecting idna<4,>=2.5 (from requests<3,>=2->-r requirements.txt (line 8))
+#10 43.27   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#10 43.77 Collecting urllib3<3,>=1.26 (from requests<3,>=2->-r requirements.txt (line 8))
+#10 43.86   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#10 44.44 Collecting certifi>=2023.5.7 (from requests<3,>=2->-r requirements.txt (line 8))
+#10 44.54   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#10 44.83 Collecting python-dateutil<3.0.0,>=2.1 (from botocore<1.44.0,>=1.43.103->boto3==1.43.103->-r requirements.txt (line 6))
+#10 44.93   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#10 45.77 Collecting anyio<5,>=4.0.0 (from starlette>=0.46.0->fastapi==0.141.1->-r requirements.txt (line 1))
+#10 45.87   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#10 46.14 Collecting six>=1.5 (from python-dateutil<3.0.0,>=2.1->botocore<1.44.0,>=1.43.103->boto3==1.43.103->-r requirements.txt (line 6))
+#10 46.23   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#10 46.36 Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+#10 47.17 Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+#10 51.63 Downloading psycopg-3.3.5-py3-none-any.whl (213 kB)
+#10 55.45 Downloading python_dotenv-1.2.3-py3-none-any.whl (22 kB)
+#10 55.81 Downloading uvicorn-0.52.4-py3-none-any.whl (79 kB)
+#10 56.89 Downloading boto3-1.43.103-py3-none-any.whl (140 kB)
+#10 59.11 Downloading psycopg_binary-3.3.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.2 MB)
+#10 123.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 77.4 kB/s eta 0:00:00
+#10 123.9 Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#10 141.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 125.3 kB/s eta 0:00:00
+#10 141.7 Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+#10 144.5 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#10 145.1 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#10 145.2 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#10 145.5 Downloading botocore-1.43.127-py3-none-any.whl (16.3 MB)
+#10 256.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.3/16.3 MB 149.2 kB/s eta 0:00:00
+#10 256.6 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#10 257.1 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#10 258.7 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 260.1 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#10 260.5 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#10 261.0 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#10 261.1 Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+#10 261.3 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#10 262.1 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#10 262.3 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#10 267.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 253.6 kB/s eta 0:00:00
+#10 267.8 Downloading s3transfer-0.19.3-py3-none-any.whl (90 kB)
+#10 268.3 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#10 268.8 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#10 269.0 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#10 269.2 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#10 269.7 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#10 270.2 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#10 271.1 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#10 271.4 Installing collected packages: urllib3, typing-extensions, six, python-dotenv, pygments, psycopg-binary, pluggy, packaging, jmespath, iniconfig, idna, h11, click, charset_normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, python-dateutil, pytest, pydantic-core, psycopg, anyio, starlette, pydantic, botocore, s3transfer, fastapi, boto3
+#10 279.3 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 boto3-1.43.103 botocore-1.43.127 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 fastapi-0.141.1 h11-0.16.0 idna-3.20 iniconfig-2.3.1 jmespath-1.1.0 packaging-26.4 pluggy-1.7.0 psycopg-3.3.5 psycopg-binary-3.3.5 pydantic-2.13.5 pydantic-core-2.46.5 pygments-2.21.0 pytest-8.4.2 python-dateutil-2.9.0.post0 python-dotenv-1.2.3 requests-2.34.2 s3transfer-0.19.3 six-1.17.0 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.0 uvicorn-0.52.4
+#10 279.3 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 279.7 
+#10 279.7 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#10 279.7 [notice] To update, run: pip install --upgrade pip
+#10 DONE 280.6s
+
+#11 [5/9] COPY src/ ./src/
+#11 DONE 0.2s
+
+#12 [6/9] COPY db/nosql/access-policy.json ./db/nosql/access-policy.json
+#12 DONE 0.1s
+
+#13 [7/9] COPY db/nosql/indexes.json ./db/nosql/indexes.json
+#13 DONE 0.1s
+
+#14 [8/9] COPY db/nosql/audit-table.json ./db/nosql/audit-table.json
+#14 DONE 0.1s
+
+#15 [9/9] COPY db/nosql/migration-backup-table.json ./db/nosql/migration-backup-table.json
+#15 DONE 0.1s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 6.8s done
+#16 exporting manifest sha256:e35e410301818aa627d6e46049784b3eb3ac4a6e9f5cda5cd7ed663bd8af98bb 0.0s done
+#16 exporting config sha256:b4689ae54d43173e93e627b063736069e02052d2d78579ccb23ff8e500833e91 0.0s done
+#16 exporting attestation manifest sha256:8c01ed65a063078e251c5fee69b77e01b10e19befa3dd23f3e0bf5e5ab9062a9
+#16 exporting attestation manifest sha256:8c01ed65a063078e251c5fee69b77e01b10e19befa3dd23f3e0bf5e5ab9062a9 0.0s done
+#16 exporting manifest list sha256:d7be37e0130bfef1141f16e45ca922c4d0dceadae4ee3c1a00aa155163c78e6d 0.0s done
+#16 naming to docker.io/library/cdrl-verify-355d05e83a51c9cf-app:latest done
+#16 unpacking to docker.io/library/cdrl-verify-355d05e83a51c9cf-app:latest
+#16 unpacking to docker.io/library/cdrl-verify-355d05e83a51c9cf-app:latest 5.1s done
+#16 DONE 12.3s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image cdrl-verify-355d05e83a51c9cf-app Built 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Running 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-1 Running 
+ Container cdrl-verify-355d05e83a51c9cf-app-1 Creating 
+ Container cdrl-verify-355d05e83a51c9cf-app-1 Created 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Starting 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Started 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Waiting 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Exited 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Waiting 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Healthy 
+ Container cdrl-verify-355d05e83a51c9cf-app-1 Starting 
+ Container cdrl-verify-355d05e83a51c9cf-app-1 Started 
+Esperando a que la API consulte PostgreSQL con el rol reader...
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0 -- /home/aleja/CDRL_Equipo_9_release/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/aleja/CDRL_Equipo_9_release
+plugins: anyio-4.16.0
+collecting ... collected 85 items
+
+tests/test_access_control.py::test_caso_normal_reader_lee_lecturas PASSED [  1%]
+tests/test_access_control.py::test_caso_limite_writer_inserta_y_lee_equipos PASSED [  2%]
+tests/test_access_control.py::test_caso_limite_ops_lee_metadatos_de_migraciones PASSED [  3%]
+tests/test_access_control.py::test_fallo_declarado_writer_no_puede_actualizar_lecturas PASSED [  4%]
+tests/test_access_control.py::test_acceso_denegado_reader_no_puede_insertar PASSED [  5%]
+tests/test_access_control.py::test_acceso_denegado_writer_no_puede_hacer_ddl PASSED [  7%]
+tests/test_access_control.py::test_acceso_denegado_ops_no_puede_leer_datos_de_negocio PASSED [  8%]
+tests/test_api.py::test_caso_normal_cpu_valida_se_guarda PASSED          [  9%]
+tests/test_api.py::test_caso_limite_cpu_valor_minimo_0 PASSED            [ 10%]
+tests/test_api.py::test_caso_limite_cpu_valor_maximo_100 PASSED          [ 11%]
+tests/test_api.py::test_fallo_declarado_cpu_fuera_de_rango PASSED        [ 12%]
+tests/test_events_store.py::test_normal_put_get_query PASSED             [ 14%]
+tests/test_events_store.py::test_limit_hot_partition_throttles_and_sharding_mitigates PASSED [ 15%]
+tests/test_events_store.py::test_limit_item_at_max_size_boundary PASSED  [ 16%]
+tests/test_events_store.py::test_declared_failure_store_unavailable_no_silent_loss PASSED [ 17%]
+tests/test_m05_document_store.py::test_caso_normal_alta_lectura_alerta_cambio_estado_borrado PASSED [ 18%]
+tests/test_m05_document_store.py::test_limite_item_al_filo_del_tamano_maximo PASSED [ 20%]
+tests/test_m05_document_store.py::test_limite_repetir_la_misma_operacion_es_idempotente PASSED [ 21%]
+tests/test_m05_document_store.py::test_duplicado_el_segundo_put_no_sobrescribe PASSED [ 22%]
+tests/test_m05_document_store.py::test_ausencia_get_update_delete_de_algo_inexistente PASSED [ 23%]
+tests/test_m05_document_store.py::test_fallo_declarado_documento_invalido_no_escribe_nada PASSED [ 24%]
+tests/test_m05_document_store.py::test_q1_a_q4_usan_query_a_indice_declarado_nunca_scan PASSED [ 25%]
+tests/test_m06_evolution_recovery.py::test_normal_v1_y_v2_se_leen_igual PASSED [ 27%]
+tests/test_m06_evolution_recovery.py::test_limite_v1_sin_fuente_ni_registrado_en PASSED [ 28%]
+tests/test_m06_evolution_recovery.py::test_limite_restaurar_existente_no_duplica PASSED [ 29%]
+tests/test_m06_evolution_recovery.py::test_fallo_declarado_schema_version_desconocida PASSED [ 30%]
+tests/test_m06_evolution_recovery.py::test_fallo_declarado_auditoria_con_campo_prohibido PASSED [ 31%]
+tests/test_m06_evolution_recovery.py::test_auditoria_cambiar_alerta_deja_un_registro_sin_datos PASSED [ 32%]
+tests/test_m06_evolution_recovery.py::test_auditoria_append_only_repetir_operacion_id_falla PASSED [ 34%]
+tests/test_m06_evolution_recovery.py::test_recuperacion_recupera_fixture_y_mide PASSED [ 35%]
+tests/test_m06_evolution_recovery.py::test_log_de_auditoria_sin_secretos PASSED [ 36%]
+tests/test_m07_document_migration.py::test_normal_migra_las_v1_y_deja_intactas_las_v2 PASSED [ 37%]
+tests/test_m07_document_migration.py::test_limite_segunda_corrida_no_cambia_nada PASSED [ 38%]
+tests/test_m07_document_migration.py::test_limite_interrupcion_y_reanudacion_sin_duplicar PASSED [ 40%]
+tests/test_m07_document_migration.py::test_fallo_declarado_schema_version_3_se_reporta_y_no_se_modifica PASSED [ 41%]
+tests/test_m07_document_migration.py::test_transicion_con_migracion_a_medias_todo_sigue_legible PASSED [ 42%]
+tests/test_m07_document_migration.py::test_rollback_deja_las_v1_identicas_y_las_v2_intactas PASSED [ 43%]
+tests/test_m07_document_migration.py::test_auditoria_un_registro_por_lote_sin_secretos PASSED [ 44%]
+tests/test_m08_indices.py::test_m08_gsi2_declarado_y_activo PASSED       [ 45%]
+tests/test_m08_indices.py::test_m08_gsi2_ordena_igual_que_la_tabla_y_deja_fuera_las_alertas PASSED [ 47%]
+tests/test_m08_pagination.py::test_normal_diez_paginas_cada_lectura_una_vez_en_orden PASSED [ 48%]
+tests/test_m08_pagination.py::test_limite_estable_ante_inserciones_a_media_paginacion PASSED [ 49%]
+tests/test_m08_pagination.py::test_limite_ultima_pagina_exacta_equipo_vacio_y_limite_maximo PASSED [ 50%]
+tests/test_m08_pagination.py::test_fallo_declarado_cursor_invalido_no_consulta_dynamodb PASSED [ 51%]
+tests/test_m08_pagination.py::test_contraste_desplazamiento_duplica_y_el_cursor_no PASSED [ 52%]
+tests/test_m08_pagination.py::test_relleno_backfill_repetible_y_q5_ve_las_lecturas PASSED [ 54%]
+tests/test_m09_access_policy.py::test_matriz_negada_por_defecto_y_sin_nombres_sueltos PASSED [ 55%]
+tests/test_m09_access_policy.py::test_scan_solo_para_migracion_sobre_lecturas PASSED [ 56%]
+tests/test_m09_access_policy.py::test_nadie_escribe_directo_en_auditoria PASSED [ 57%]
+tests/test_m09_access_policy.py::test_writer_no_lee_ni_borra PASSED      [ 58%]
+tests/test_m09_access_policy.py::test_actores_unicos_sinteticos_y_roles_en_la_auditoria PASSED [ 60%]
+tests/test_m09_access_policy.py::test_accion_y_recurso_cubren_toda_la_matriz PASSED [ 61%]
+tests/test_m09_access_policy.py::test_politicas_iam_derivadas_de_la_matriz PASSED [ 62%]
+tests/test_m09_access_policy.py::test_politicas_iam_sin_comodines_peligrosos_ni_cuentas_reales PASSED [ 63%]
+tests/test_m09_security.py::test_normal_ops_reconoce_alerta_y_el_evento_trae_los_cuatro_campos PASSED [ 64%]
+tests/test_m09_security.py::test_limite_1_permiso_en_la_coleccion_pero_no_en_la_operacion PASSED [ 65%]
+tests/test_m09_security.py::test_limite_2_lectura_cruzada_scan_y_principales_invalidos PASSED [ 67%]
+tests/test_m09_security.py::test_fallo_declarado_un_secreto_no_entra_a_la_auditoria[akia] PASSED [ 68%]
+tests/test_m09_security.py::test_fallo_declarado_un_secreto_no_entra_a_la_auditoria[cadena_conexion] PASSED [ 69%]
+tests/test_m09_security.py::test_fallo_declarado_un_secreto_no_entra_a_la_auditoria[bearer] PASSED [ 70%]
+tests/test_m09_security.py::test_fallo_declarado_un_secreto_no_entra_a_la_auditoria[password] PASSED [ 71%]
+tests/test_m09_security.py::test_regresion_el_rol_autodeclarado_ya_no_borra PASSED [ 72%]
+tests/test_m09_security.py::test_matriz_completa_esperado_contra_obtenido PASSED [ 74%]
+tests/test_nosql_matrix.py::test_weights_sum_to_one_and_totals_consistent PASSED [ 75%]
+tests/test_nosql_matrix.py::test_matrix_matches_adr_004_totals PASSED    [ 76%]
+tests/test_nosql_matrix.py::test_no_tie_and_selected_is_unique_winner PASSED [ 77%]
+tests/test_nosql_matrix.py::test_every_criterion_is_falsifiable PASSED   [ 78%]
+tests/test_nosql_matrix.py::test_measurements_support_criteria PASSED    [ 80%]
+tests/test_nosql_matrix.py::test_discarded_alternative_is_declared PASSED [ 81%]
+tests/test_ops_vista_segura.py::test_caso_normal_ops_ve_la_ingesta_y_cuadra_con_reader PASSED [ 82%]
+tests/test_ops_vista_segura.py::test_caso_limite_la_ingesta_solo_expone_columnas_operativas PASSED [ 83%]
+tests/test_ops_vista_segura.py::test_caso_limite_resumen_de_alertas_responde_sin_datos_de_negocio PASSED [ 84%]
+tests/test_ops_vista_segura.py::test_fallo_declarado_ops_no_puede_redefinir_la_vista_para_ver_valores PASSED [ 85%]
+tests/test_ops_vista_segura.py::test_fallo_declarado_ops_no_escribe_a_traves_de_la_vista PASSED [ 87%]
+tests/test_ops_vista_segura.py::test_acceso_denegado_ops_sigue_sin_leer_alertas PASSED [ 88%]
+tests/test_ops_vista_segura.py::test_acceso_denegado_reader_no_lee_las_vistas_del_operador PASSED [ 89%]
+tests/test_queries.py::test_caso_normal_lecturas_fuera_de_umbral PASSED  [ 90%]
+tests/test_queries.py::test_caso_vacio_sin_datos_en_rango PASSED         [ 91%]
+tests/test_queries.py::test_caso_limite_minimo_uno PASSED                [ 92%]
+tests/test_queries.py::test_caso_limite_resumen_instante_exacto PASSED   [ 94%]
+tests/test_queries.py::test_fallo_declarado_equipo_inexistente PASSED    [ 95%]
+tests/test_roles_migrador_escritor.py::test_migrador_puede_hacer_ddl PASSED [ 96%]
+tests/test_roles_migrador_escritor.py::test_limite_migrador_es_dueno_de_las_tablas_de_negocio PASSED [ 97%]
+tests/test_roles_migrador_escritor.py::test_acceso_denegado_writer_no_puede_borrar_lecturas PASSED [ 98%]
+tests/test_roles_migrador_escritor.py::test_acceso_denegado_writer_no_puede_leer_umbrales PASSED [100%]
+
+- generated xml file: /home/aleja/CDRL_Equipo_9_release/artifacts/pytest-report.xml -
+======================== 85 passed in 185.41s (0:03:05) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0 -- /home/aleja/CDRL_Equipo_9_release/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/aleja/CDRL_Equipo_9_release
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_m06_evolution_recovery.py::test_normal_v1_y_v2_se_leen_igual PASSED [ 11%]
+tests/test_m06_evolution_recovery.py::test_limite_v1_sin_fuente_ni_registrado_en PASSED [ 22%]
+tests/test_m06_evolution_recovery.py::test_limite_restaurar_existente_no_duplica PASSED [ 33%]
+tests/test_m06_evolution_recovery.py::test_fallo_declarado_schema_version_desconocida PASSED [ 44%]
+tests/test_m06_evolution_recovery.py::test_fallo_declarado_auditoria_con_campo_prohibido PASSED [ 55%]
+tests/test_m06_evolution_recovery.py::test_auditoria_cambiar_alerta_deja_un_registro_sin_datos PASSED [ 66%]
+tests/test_m06_evolution_recovery.py::test_auditoria_append_only_repetir_operacion_id_falla PASSED [ 77%]
+tests/test_m06_evolution_recovery.py::test_recuperacion_recupera_fixture_y_mide PASSED [ 88%]
+tests/test_m06_evolution_recovery.py::test_log_de_auditoria_sin_secretos PASSED [100%]
+
+---------------- generated xml file: /tmp/tmp13anqwck/junit.xml ----------------
+============================== 9 passed in 19.27s ==============================
+{"all_required_cases_passed": true, "casos": 9, "pytest": 9}
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0 -- /home/aleja/CDRL_Equipo_9_release/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/aleja/CDRL_Equipo_9_release
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_m07_document_migration.py::test_normal_migra_las_v1_y_deja_intactas_las_v2 PASSED [ 14%]
+tests/test_m07_document_migration.py::test_limite_segunda_corrida_no_cambia_nada PASSED [ 28%]
+tests/test_m07_document_migration.py::test_limite_interrupcion_y_reanudacion_sin_duplicar PASSED [ 42%]
+tests/test_m07_document_migration.py::test_fallo_declarado_schema_version_3_se_reporta_y_no_se_modifica PASSED [ 57%]
+tests/test_m07_document_migration.py::test_transicion_con_migracion_a_medias_todo_sigue_legible PASSED [ 71%]
+tests/test_m07_document_migration.py::test_rollback_deja_las_v1_identicas_y_las_v2_intactas PASSED [ 85%]
+tests/test_m07_document_migration.py::test_auditoria_un_registro_por_lote_sin_secretos PASSED [100%]
+
+---------------- generated xml file: /tmp/tmpscfvzktk/junit.xml ----------------
+============================== 7 passed in 47.93s ==============================
+{"all_required_cases_passed": true, "casos": 7, "pytest": 7}
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0 -- /home/aleja/CDRL_Equipo_9_release/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/aleja/CDRL_Equipo_9_release
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_m08_pagination.py::test_normal_diez_paginas_cada_lectura_una_vez_en_orden PASSED [ 16%]
+tests/test_m08_pagination.py::test_limite_estable_ante_inserciones_a_media_paginacion PASSED [ 33%]
+tests/test_m08_pagination.py::test_limite_ultima_pagina_exacta_equipo_vacio_y_limite_maximo PASSED [ 50%]
+tests/test_m08_pagination.py::test_fallo_declarado_cursor_invalido_no_consulta_dynamodb PASSED [ 66%]
+tests/test_m08_pagination.py::test_contraste_desplazamiento_duplica_y_el_cursor_no PASSED [ 83%]
+tests/test_m08_pagination.py::test_relleno_backfill_repetible_y_q5_ve_las_lecturas PASSED [100%]
+
+---------------- generated xml file: /tmp/tmpo_wzvno1/junit.xml ----------------
+======================== 6 passed in 112.51s (0:01:52) =========================
+escala=corta lecturas=1000 k=10 medidas=50 carga=48.0s
+  A1  p50=   33.917 ms  p95=   40.288 ms  llamadas=5  items=50  rcu=2.5
+  B1  p50=    7.301 ms  p95=    9.115 ms  llamadas=1  items=11  rcu=0.5
+ A10  p50=   55.339 ms  p95=   63.242 ms  llamadas=5  items=200  rcu=7.5
+ B10  p50=    7.891 ms  p95=    9.475 ms  llamadas=1  items=11  rcu=0.5
+escritura: 1.0 -> 2.0 WCU (medida)
+{"all_required_cases_passed": true, "casos": 6, "pytest": 6, "benchmark_ok": true}
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0 -- /home/aleja/CDRL_Equipo_9_release/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/aleja/CDRL_Equipo_9_release
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_m09_security.py::test_normal_ops_reconoce_alerta_y_el_evento_trae_los_cuatro_campos PASSED [ 11%]
+tests/test_m09_security.py::test_limite_1_permiso_en_la_coleccion_pero_no_en_la_operacion PASSED [ 22%]
+tests/test_m09_security.py::test_limite_2_lectura_cruzada_scan_y_principales_invalidos PASSED [ 33%]
+tests/test_m09_security.py::test_fallo_declarado_un_secreto_no_entra_a_la_auditoria[akia] PASSED [ 44%]
+tests/test_m09_security.py::test_fallo_declarado_un_secreto_no_entra_a_la_auditoria[cadena_conexion] PASSED [ 55%]
+tests/test_m09_security.py::test_fallo_declarado_un_secreto_no_entra_a_la_auditoria[bearer] PASSED [ 66%]
+tests/test_m09_security.py::test_fallo_declarado_un_secreto_no_entra_a_la_auditoria[password] PASSED [ 77%]
+tests/test_m09_security.py::test_regresion_el_rol_autodeclarado_ya_no_borra PASSED [ 88%]
+tests/test_m09_security.py::test_matriz_completa_esperado_contra_obtenido PASSED [100%]
+
+---------------- generated xml file: /tmp/tmphvebudfg/junit.xml ----------------
+============================== 9 passed in 2.01s ===============================
+{"all_required_cases_passed": true, "casos": 6, "celdas": 216, "pytest": 9}
+ Container cdrl-verify-355d05e83a51c9cf-app-1 Stopping 
+ Container cdrl-verify-355d05e83a51c9cf-app-1 Stopped 
+ Container cdrl-verify-355d05e83a51c9cf-app-1 Removing 
+ Container cdrl-verify-355d05e83a51c9cf-app-1 Removed 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-1 Stopping 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Stopping 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Stopped 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Removing 
+ Container cdrl-verify-355d05e83a51c9cf-postgres-1 Removed 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-1 Stopped 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-1 Removing 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-1 Removed 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Stopping 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Stopped 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Removing 
+ Container cdrl-verify-355d05e83a51c9cf-dynamodb-init-1 Removed 
+ Volume cdrl-verify-355d05e83a51c9cf_postgres_data Removing 
+ Network cdrl-verify-355d05e83a51c9cf_default Removing 
+ Volume cdrl-verify-355d05e83a51c9cf_dynamodb_data Removing 
+ Volume cdrl-verify-355d05e83a51c9cf_postgres_data Removed 
+ Volume cdrl-verify-355d05e83a51c9cf_dynamodb_data Removed 
+ Network cdrl-verify-355d05e83a51c9cf_default Removed 
+CDRL M03 verification passed
